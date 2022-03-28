@@ -1,0 +1,1 @@
+On the left, you can see the Pokémon's name, species, and PokéDex entry. In the middle is the stats chart with HP on top, attack top right, defense bottom right, speed bottom, special defense bottom left, and special attack top left.
