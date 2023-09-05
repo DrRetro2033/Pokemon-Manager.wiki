@@ -1,0 +1,48 @@
+# Introduction
+One of the biggest features that I wanted to add to Pokémon Manager is a easy way to send Pokémon to other people, and while theorizing it hit me. Trading Cards. The reason I decided to use trading cards is:
+1.  They should be easy to implement.
+2.  It makes the process "magical" and "mysterious". I did not want the file to be just a file, I wanted it to feel like you are sending an actual Pokémon.
+3.  Can be sent once and be multiplied. I first thought about creating an URL that others can use to download a Pokémon, but I did not have the resources to keep a server running, and I did not want users to either self host or make multiple links.
+4.  Makes the process friendlier and easy. All that a user needs to do is press a button, save the card, and send it through any social media platform.
+5.  It's just cool 😎
+
+# What are Trading Cards?
+Trading card are just images. That's it. No new file type or anything. However, implementing them is the interesting part as there are a few different ways of going about it.
+# Why is it a challenge?
+It challenging due to the fact that we need convert this:
+
+`{ability:{ability:{name:overgrow, url:/api/v2/ability/65/}, is_hidden:False, slot:1}, ability_number:1, atk:82, def:83, egg_groups:[monster, plant], ev_atk:92, ev_def:23, ev_hp:45, ev_spa:51, ev_spd:15, ev_spe:102, exp:89691, form:0, gender:1, growth:medium-slow, hp:80, id:003 - Daisy - B82ABBBB6F73.pk6, iv_atk:22, iv_def:8, iv_hp:17, iv_spa:5, iv_spd:3, iv_spe:26, level:46, met_level:10, met_location:22, move1:{accuracy:0, form:2, id:80, name:petal-dance, power:120, pp:10, text:Works 2-3 turns
+and confuses user., typing:4}, move2:{accuracy:0, form:3, id:77, name:poison-powder, power:Null, pp:35, text:A move that may
+poison the foe., typing:8}, move3:{accuracy:0, form:1, id:75, name:razor-leaf, power:55, pp:25, text:Has a high criti­
+cal hit ratio., typing:4}, move4:{accuracy:0, form:1, id:38, name:double-edge, power:120, pp:15, text:A tackle that also
+hurts the user., typing:1}, nickname:Daisy, ot:{game:24, gender:0, id:53109, nickname:DrRetro}, spa:100, spd:100, spe:80, species:3, species-name:venusaur, sprite:3.png, text:The plant blooms when it is absorbing solar energy. It stays on the move to seek sunlight., type1:4, type2:8}`
+
+Into this:
+
+![Daisy](https://github.com/DrRetro2033/Pokemon-Manager/assets/86109384/1494cfed-442e-4537-b07e-2466f5fcbee8)
+
+# Solutions:
+## 1: Metadata
+### What is Metadata:
+If you have taken a photo on modern phone, you might have noticed that you can view the date, location, and time the photo was taken. That's because the phone stored all of that information into the photo's metadata at the moment you pressed the shutter. You can imagine metadata like a photo's documents and id's (it's passport, birth certificate, social security, etc.). You can store anything into metadata, and on the surface, it seemed like the best bet due to the fact:
+* It's invisible to the average user.
+* I can store anything into the metadata, like Pokémon data.
+* It's, relativity speaking, easy to implement.
+
+However there are a few caveats:
+* By my research, Godot 3 does not have any built-in way of editing metadata and there was not any extension that did.
+> * Side Note: I could have created the library myself, but I knew that I was not familiar with image storage and compression, which might lead me to accidentally writing over the image data and corrupting the image.
+* "Solutions which are the first thing you'd think of and look sensible and are easy to implement are often terrible, ineffective solutions, once implemented will drag on civilization forever." - [CGP Grey](https://youtu.be/oAHbLRjF0vo?si=4x38_Ie8JYEZ3S8i&t=32)
+* Some platforms check image metadata for extra information, and if detected, will not allow it to be uploaded. The real nail in the coffin however, is that most websites will convert the image (usually discarding extra metadata other than the date and time) or will remove the metadata by itself.
+
+## 2: QR Codes
+QR Codes might be a good solution because:
+* Everyone understands what they are is and how to use them.
+* They can store raw data (if you want to learn more, you can check out [this video by MattKC](https://youtu.be/ExwqNreocpg?si=PwMEyuRTf4YiL6O1))
+> * Side Note: I absolutely can fit a Pokémon into a the size limits of a QR code.
+* Godot probably has a QR code extension that will work.
+
+However, I decided not to use them as:
+* It's too obvious, remember that I want a solution that is invisible to the average user.
+* It takes up valuable space, I cannot add too many visual details about the Pokémon contained without increasing the resolution, which might make it too big to send though discord or any other social media platform that has a strict upload size.
+* Too simple, I need a challenge.
