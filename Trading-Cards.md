@@ -70,6 +70,7 @@ As you can see, a small amount of bits does not make photos all to flattering. H
 ![434222764_e7d5245ff7_k](https://github.com/DrRetro2033/Pokemon-Manager/assets/86109384/97af6500-4d03-4e05-9c4c-189e066ccc89)
 [Credit](https://www.flickr.com/photos/30795657@N00/434222764)
 > Side note: This is not an accurate visual of bit depth, however it gets the point across.
+
 How can we use this? Well, the funny thing is that ALL DATA ON A COMPUTER IS BINARY. Numbers, images, audio, text documents, it's all binary.
 ### Storing data in a pixel.
 A pixel in image are represented as a short string of bytes (a byte is worth eight bits, which can represent 255 different values). Each byte represents the brightness of a pixel in one color channel. In a regular JPEG, there are three bytes for the red, green, and blue channels. Still with me?
