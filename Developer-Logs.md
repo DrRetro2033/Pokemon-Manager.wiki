@@ -1,1 +1,1 @@
-This is a place where I can explain some of the cool features that Pokémon Manager has.
+This is a place where I can explain how I created some of the cool features that Pokémon Manager has.
