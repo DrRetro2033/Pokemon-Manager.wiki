@@ -36,6 +36,8 @@ However there are a few caveats:
 * Some platforms check image metadata for extra information, and if detected, will not allow it to be uploaded. The real nail in the coffin however, is that most websites will convert the image (usually discarding extra metadata other than the date and time) or will remove the metadata by itself.
 
 ## 2: QR Codes
+Do I need to explain a QR code? Ugh, fine.
+
 QR Codes might be a good solution because:
 * Everyone understands what they are is and how to use them.
 * They can store raw data (if you want to learn more, you can check out [this video by MattKC](https://youtu.be/ExwqNreocpg?si=PwMEyuRTf4YiL6O1))
@@ -46,3 +48,6 @@ However, I decided not to use them as:
 * It's too obvious, remember that I want a solution that is invisible to the average user.
 * It takes up valuable space, I cannot add too many visual details about the Pokémon contained without increasing the resolution, which might make it too big to send though discord or any other social media platform that has a strict upload size.
 * Too simple, I need a challenge.
+
+## 3: Machine Learning
+
