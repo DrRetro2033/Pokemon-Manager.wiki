@@ -1,0 +1,1 @@
+This is a place where I can explain some of the cool features that Pokémon Manager has.
