@@ -88,4 +88,5 @@ Slippy has a total of 139,980 experience points, a drop in the bucket compared t
 10. 255
 11. 255
 ...
-**548 BYTES!?**
+**549 BYTES!?**
+549 bytes would require 183 pixels, not including the alpha channel.
