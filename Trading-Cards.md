@@ -1,5 +1,5 @@
 # Introduction
-One of the biggest features that I wanted to add to Pokémon Manager is a easy way to send Pokémon to other people, and while theorizing it hit me. Trading Cards. The reason I decided to use trading cards is:
+One of the biggest features that I wanted to add to Pokémon Manager is a easy way to send Pokémon to other people, and while theorizing it hit me. Trading Cards. The reason I wanted to create trading cards is:
 1.  They should be easy to implement.
 2.  It makes the process "magical" and "mysterious". I did not want the file to be just a file, I wanted it to feel like you are sending an actual Pokémon.
 3.  Can be sent once and be multiplied. I first thought about creating an URL that others can use to download a Pokémon, but I did not have the resources to keep a server running, and I did not want users to either self host or make multiple links.
