@@ -76,7 +76,7 @@ How can we use this? Well, the funny thing is that ALL DATA ON A COMPUTER IS BIN
 A pixel in an image are represented as a short string of bytes (a byte is worth eight bits, which can represent 255 different values). Each byte represents the brightness of a pixel in one color channel. In a regular JPEG, there are three bytes for the red, green, and blue channels. Still with me?
 We are going to use PNGs as they can be uncompressed, which is vital to data stability. PNGs have a neat feature that you might be familiar to, called transparency. This adds one more byte to a pixel for a new channel called alpha. So, a PNG pixel is worth four bytes or 32 bits. Most of a Pokémon's information is in the form of a byte. There is an exception to this however, and you might already know if you have experience with editing Pokémon, Experience Points. At first, you might assume that I can just divide up the experience points into 255 chunks. I could, but it would take up a lot of room. To explain, let's look at my one of my Pokémon, Slippy.
 ![image](https://github.com/DrRetro2033/Pokemon-Manager/assets/86109384/1085909b-52ce-442b-b130-4e0f3769f78e)
-Slippy has a total of 139,980 experience points, a drop in the bucket compared to a full level Pokémon. Lets see how many 255 chunks I need to store that into an image:
+Slippy has a total of 139,980 experience points, a drop in the bucket compared to a full level Pokémon. Lets see how many 255 chunks I need to store into the image:
 1. 255
 2. 255
 3. 255
