@@ -58,8 +58,8 @@ I know that AI is all the rage these days, so I know some dweeb is going to say,
 # So what solution did I use?
 To tell you, we first need to talk about how computers understand colors and what binary is.
 ## What is binary?
-Binary, in the most simplest terms, is a numeral system that only uses two digits, 0 and 1. A base-2 system if you will.
-Depending on the amount bits you use, the larger the number can be. For example, an one bit pixel is either black or white so a 1-bit photo would look like this:
+Binary, in the most simplest terms, is a numeral system that only uses two digits, 0 and 1. A base-2 system if you will. Modern computers use binary because it is the most stable way to do calculations and store data as a bit can only be on or off, so electric noise does not disrupt regular operation. 
+Depending on the amount bits you use, the larger and more detailed the data can be. For example, an one bit pixel can either be black or white, so a 1-bit photo would look like this:
 ![1bit](https://github.com/DrRetro2033/Pokemon-Manager/assets/86109384/3b9de198-66c9-421e-9cf2-95bb79a7ec5c)
 
 2 bits would look like this:
@@ -73,8 +73,8 @@ As you can see, a small amount of bits does not make photos all to flattering. H
 
 How can we use this? Well, the funny thing is that ALL DATA ON A COMPUTER IS BINARY. Numbers, images, audio, text documents, it's all binary.
 ### Storing data in a pixel.
-A pixel in image are represented as a short string of bytes (a byte is worth eight bits, which can represent 255 different values). Each byte represents the brightness of a pixel in one color channel. In a regular JPEG, there are three bytes for the red, green, and blue channels. Still with me?
-We are going to use PNGs as they can be uncompressed, which is vital to data stability. PNGs have a neat feature that you might be familiar to, called transparency. This adds one more byte to a pixel for a new channel called alpha. So, PNG pixel is worth four bytes or 32 bits, equaling to 4,294,967,295 different states. More than enough space for a Pokémon. Most of a Pokémon's information is in the form of a byte. There is an exception to this however, and you might already know if you have experience with editing Pokémon, Experience Points. At first, you might assume that I can just divide up the experience points into 255 chunks. I could, but it would take up a lot of room. To explain, let's look at my one of my Pokémon, Slippy.
+A pixel in an image are represented as a short string of bytes (a byte is worth eight bits, which can represent 255 different values). Each byte represents the brightness of a pixel in one color channel. In a regular JPEG, there are three bytes for the red, green, and blue channels. Still with me?
+We are going to use PNGs as they can be uncompressed, which is vital to data stability. PNGs have a neat feature that you might be familiar to, called transparency. This adds one more byte to a pixel for a new channel called alpha. So, a PNG pixel is worth four bytes or 32 bits. Most of a Pokémon's information is in the form of a byte. There is an exception to this however, and you might already know if you have experience with editing Pokémon, Experience Points. At first, you might assume that I can just divide up the experience points into 255 chunks. I could, but it would take up a lot of room. To explain, let's look at my one of my Pokémon, Slippy.
 ![image](https://github.com/DrRetro2033/Pokemon-Manager/assets/86109384/1085909b-52ce-442b-b130-4e0f3769f78e)
 Slippy has a total of 139,980 experience points, a drop in the bucket compared to a full level Pokémon. Lets see how many 255 chunks I need to store that into an image:
 1. 255
@@ -91,3 +91,16 @@ Slippy has a total of 139,980 experience points, a drop in the bucket compared t
 ...
 **549 BYTES!?**
 549 bytes would require 183 pixels, not including the alpha channel.
+### The Hidden Power of Binary.
+Binary is not only the easiest way for computers to store data, it is also very lightweight.
+
+This is Slippy's 139,980 experience points converted into a 32 bit binary number:
+`00000000000000100010001011001100`
+
+Do you see the solution?
+
+If you don't, let me show you:
+`00000000`|`00000010`|`00100010`|`11001100`
+
+You can split it into four bytes. Remember how a PNG pixel is worth four bytes or 32 bits in total? That equals to 4,294,967,295 different states. So by using raw binary, we can decrease the required size down from 549 bytes to only three.
+ 
