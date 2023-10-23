@@ -91,7 +91,7 @@ Slippy has a total of 139,980 experience points, a drop in the bucket compared t
 ...
 **549 BYTES!?**
 549 bytes would require 183 pixels, not including the alpha channel.
-### The Hidden Power of Binary.
+### The Hidden Power (HA. Exponent pun. Gottem.) of Binary.
 Binary is not only the easiest way for computers to store data, it is also very lightweight.
 
 This is Slippy's 139,980 experience points converted into a 32 bit binary number:
